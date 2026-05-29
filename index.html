@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panduan Konten Affiliate — Simpel & Estetik</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm: #F0E8DA;
+    --tan: #D4B896;
+    --brown: #8B6B4A;
+    --dark: #2C1F14;
+    --accent: #C17F3E;
+    --green: #6B8F71;
+    --soft: #E8DDD0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    color: var(--cream);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(193,127,62,0.18);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(212,184,150,0.12);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 52px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .hero h1 span { color: var(--tan); }
+  .hero p {
+    color: rgba(250,247,242,0.7);
+    font-size: 15px;
+    max-width: 520px;
+    margin: 0 auto 28px;
+  }
+  .hero-tools {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tool-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--cream);
+    padding: 7px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    position: sticky;
+    top: 0;
+    background: var(--dark);
+    z-index: 100;
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+    padding: 0 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: rgba(250,247,242,0.5);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 14px 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.25s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    color: var(--tan);
+    border-bottom-color: var(--accent);
+  }
+
+  /* SECTIONS */
+  .section {
+    display: none;
+    padding: 40px 24px;
+    max-width: 720px;
+    margin: 0 auto;
+    animation: fadeUp 0.4s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .section-intro {
+    color: #6B5A4A;
+    font-size: 15px;
+    margin-bottom: 32px;
+    max-width: 560px;
+  }
+
+  /* CARD */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    border: 1px solid var(--soft);
+    box-shadow: 0 2px 12px rgba(44,31,20,0.06);
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .icon-brown { background: #F5EDE3; }
+  .icon-green { background: #EBF2EC; }
+  .icon-blue { background: #E8EEF5; }
+  .icon-pink { background: #F5E8EC; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .card-sub { font-size: 12px; color: #999; margin-top: 2px; }
+
+  /* STEPS */
+  .step-list { list-style: none; }
+  .step-item {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--soft);
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-num {
+    width: 28px; height: 28px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content strong {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 3px;
+    color: var(--dark);
+  }
+  .step-content span {
+    font-size: 13px;
+    color: #7A6555;
+  }
+
+  /* TIP BOX */
+  .tip-box {
+    background: linear-gradient(135deg, #FFF8F0, #F5EDE3);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13.5px;
+  }
+  .tip-box strong { color: var(--accent); display: block; margin-bottom: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* PALETTE DISPLAY */
+  .palette-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .swatch {
+    text-align: center;
+    font-size: 11px;
+  }
+  .swatch-color {
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.08);
+    margin-bottom: 5px;
+  }
+  .swatch span { color: #888; font-size: 10px; }
+
+  /* SCRIPT BLOCK */
+  .script-block {
+    background: var(--dark);
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 14px 0;
+  }
+  .script-block .ts {
+    color: var(--tan);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .script-line { margin-bottom: 12px; }
+
+  /* CHECKLIST */
+  .check-list { list-style: none; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px solid var(--soft);
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 20px; height: 20px;
+    border: 2px solid var(--tan);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    font-size: 11px;
+  }
+  .check-box.checked { background: var(--green); border-color: var(--green); color: white; }
+
+  /* GRID 2 COL */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media(max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .mini-card {
+    background: var(--warm);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 13px;
+  }
+  .mini-card strong { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+
+  /* TAG */
+  .tag {
+    display: inline-block;
+    background: var(--soft);
+    color: var(--brown);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin: 3px 2px;
+  }
+  .tag.canva { background: #E8F4FC; color: #2B7BB9; }
+  .tag.capcut { background: #F0E8FC; color: #7B2BB9; }
+
+  /* RATIO BOX */
+  .ratio-cards { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+  .ratio-card {
+    border: 2px solid var(--soft);
+    border-radius: 14px;
+    padding: 14px 16px;
+    text-align: center;
+    min-width: 100px;
+    flex: 1;
+  }
+  .ratio-card.highlight { border-color: var(--accent); background: #FFF8F2; }
+  .ratio-visual {
+    background: var(--soft);
+    margin: 0 auto 8px;
+    border-radius: 6px;
+  }
+  .ratio-card strong { display: block; font-size: 14px; font-weight: 700; }
+  .ratio-card small { font-size: 11px; color: #999; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #B0A090;
+    font-size: 12px;
+    border-top: 1px solid var(--soft);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">📱 Panduan Pemula</div>
+  <h1>Konten Affiliate<br><span>Simpel & Estetik</span></h1>
+  <p>Panduan lengkap membuat foto & video promosi yang menarik menggunakan tools gratisan — cocok untuk pemula!</p>
+  <div class="hero-tools">
+    <span class="tool-badge">🎨 Canva</span>
+    <span class="tool-badge">🎬 CapCut</span>
+    <span class="tool-badge">📸 Instagram / TikTok</span>
+  </div>
+</div>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('konsep')">🎯 Konsep Dasar</button>
+  <button class="tab-btn" onclick="showTab('foto')">📸 Konten Foto</button>
+  <button class="tab-btn" onclick="showTab('video')">🎬 Konten Video</button>
+  <button class="tab-btn" onclick="showTab('visual')">🎨 Estetik Visual</button>
+  <button class="tab-btn" onclick="showTab('caption')">✍️ Caption & Hook</button>
+  <button class="tab-btn" onclick="showTab('checklist')">✅ Checklist</button>
+</nav>
+
+<!-- TAB 1: KONSEP DASAR -->
+<div class="section active" id="konsep">
+  <div class="section-label">Mulai dari sini</div>
+  <h2 class="section-title">Konsep Dasar Konten Affiliate</h2>
+  <p class="section-intro">Sebelum bikin konten, kamu perlu paham 3 fondasi penting ini. Tanpa ini, konten kamu bisa terasa "hard sell" dan orang malah kabur.</p>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-brown">🏗️</div>
+      <div><div class="card-title">Rumus Konten Affiliate</div><div class="card-sub">Formula yang terbukti berhasil</div></div>
+    </div>
+    <ul class="step-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Hook (Pancing Perhatian)</strong><span>3 detik pertama atau baris pertama caption harus langsung menarik. Contoh: "Kulit glowing cuma 50rb?!" atau "Ini yang aku pakai tiap pagi 👇"</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Problem → Solution</strong><span>Tunjukkan masalah yang dirasakan orang, lalu hadirkan produk sebagai solusinya. Jangan langsung jualan.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Bukti (Social Proof)</strong><span>Foto/video sebelum-sesudah, testimoni, atau cerita pengalaman pribadi. Ini yang paling dipercaya orang.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Call to Action (CTA)</strong><span>Ajak orang untuk klik link, komen, atau simpan post. Contoh: "Link di bio ya!" atau "Komen 'mau' biar aku kasih linknya!"</span></div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-green">📂</div>
+      <div><div class="card-title">3 Jenis Konten Affiliate Terbaik</div><div class="card-sub">Pilih sesuai kemampuan dan produkmu</div></div>
+    </div>
+    <div class="grid2">
+      <div class="mini-card">
+        <strong>🖼️ Foto Review</strong>
+        Foto produk estetik + caption storytelling. Paling mudah dibuat pemula. Cocok untuk skincare, fashion, makanan.
+      </div>
+      <div class="mini-card">
+        <strong>🎬 Video Unboxing</strong>
+        Rekam saat buka paket, tunjukkan isi produk. Penonton suka karena terasa jujur & autentik.
+      </div>
+      <div class="mini-card">
+        <strong>📊 Before & After</strong>
+        Perbandingan sebelum & sesudah pakai produk. Konversi paling tinggi tapi butuh kesabaran.
+      </div>
+      <div class="mini-card">
+        <strong>📋 Tutorial/How-to</strong>
+        Tunjukkan cara pakai produk step-by-step. Memberikan nilai lebih ke penonton, bukan sekadar jualan.
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Tips Pemula</strong>
+    Mulai dengan produk yang kamu BENAR-BENAR sudah pakai atau tertarik. Konten yang jujur dan personal jauh lebih meyakinkan daripada konten yang terlihat seperti iklan berbayar.
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-blue">📐</div>
+      <div><div class="card-title">Ukuran Konten yang Tepat</div><div class="card-sub">Penting agar tidak blur atau terpotong</div></div>
+    </div>
+    <div class="ratio-cards">
+      <div class="ratio-card">
+        <div class="ratio-visual" style="width:40px;height:40px;"></div>
+        <strong>1:1</strong>
+        <small>Feed IG<br>1080×1080</small>
+      </div>
+      <div class="ratio-card highlight">
+        <div class="ratio-visual" style="width:30px;height:53px;"></div>
+        <strong>9:16</strong>
+        <small>Reels/TikTok<br>1080×1920<br>⭐ Prioritas</small>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-visual" style="width:48px;height:36px;"></div>
+        <strong>4:5</strong>
+        <small>Feed IG Alt<br>1080×1350</small>
+      </div>
+    </div>
+    <div class="tip-box">
+      <strong>📌 Rekomendasi</strong>
+      Fokus ke format 9:16 (vertikal) dulu karena TikTok dan Instagram Reels sedang sangat besar reach-nya untuk pemula.
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: KONTEN FOTO -->
+<div class="section" id="foto">
+  <div class="section-label">Canva Guide</div>
+  <h2 class="section-title">Bikin Konten Foto di Canva</h2>
+  <p class="section-intro">Canva sangat mudah dipakai pemula. Ikuti langkah-langkah ini untuk hasil yang estetik dan profesional.</p>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-brown">📸</div>
+      <div><div class="card-title">Konsep 1: Foto Produk Flat Lay</div><div class="card-sub">Paling mudah & estetik untuk pemula</div></div>
+    </div>
+    <ul class="step-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Siapkan Latar (Background)</strong><span>Gunakan kain polos warna netral (putih, krem, abu), papan kayu, atau marble paper (beli di toko foto/tokopedia). Taruh di lantai atau meja, pastikan cahaya terang dari jendela.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Susun Produk + Props</strong><span>Letakkan produk utama di tengah atau ⅓ frame. Tambahkan props kecil: bunga kering, daun, batu kecil, ribbon. Foto dari atas (angle 90°) dengan HP.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Edit di Canva</strong><span>Upload foto → pilih template "Instagram Post" → tambahkan teks overlay (nama produk, manfaat singkat, harga jika mau) → pakai font Cormorant atau Playfair Display agar estetik.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Tambah Elemen Estetik di Canva</strong><span>Cari elemen: garis tipis, titik-titik, bingkai minimalis. Warna elemen sesuaikan dengan palet warna kamu (pilih 2-3 warna saja, konsisten!).</span></div>
+      </li>
+    </ul>
+    <div class="tip-box">
+      <strong>🎨 Pengaturan Edit Foto di Canva</strong>
+      Klik foto → Edit Gambar → naikkan Kecerahan (+10), Kontras (+5), Kehangatan (+10), Saturasi (-5 untuk kesan soft). Ini formula untuk hasil foto estetik yang warm & clean.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-pink">🖼️</div>
+      <div><div class="card-title">Konsep 2: Carousel "Problem → Solusi"</div><div class="card-sub">Format terbaik untuk engagement & edukasi</div></div>
+    </div>
+    <ul class="step-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Slide 1 — Hook (Cover)</strong><span>Teks besar + bold: "Kenapa kulitmu masih kusam padahal udah banyak skincare?" Gunakan foto produk atau foto wajah. Background warna bold.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Slide 2-4 — Edukasi</strong><span>Jelaskan masalah secara singkat. Setiap slide 1 poin saja. Pakai ikon atau ilustrasi dari Canva untuk visualisasi.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Slide 5 — Produk sebagai Solusi</strong><span>Baru munculkan produknya. "Aku nemuin solusinya di sini →". Foto produk yang menarik.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Slide Akhir — CTA</strong><span>"Link di bio 🔗" atau "Komen 'INFO' untuk detail lengkap". Tambahkan foto kamu atau logo jika ada.</span></div>
+      </li>
+    </ul>
+    <div class="tip-box">
+      <strong>⚡ Cara Cepat di Canva</strong>
+      Cari template "Instagram Carousel" di Canva → pilih yang minimalis → edit teks & warna saja. Tidak perlu desain dari nol! Gunakan fitur "Brand Kit" untuk simpan palet warna & font pilihanmu.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-green">🌅</div>
+      <div><div class="card-title">Konsep 3: Lifestyle Photo (Produk Dipakai)</div><div class="card-sub">Paling autentik, paling dipercaya</div></div>
+    </div>
+    <ul class="step-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Foto Natural "In Use"</strong><span>Foto tangan memegang produk, produk di meja kopi dengan buku, atau produk di kamar mandi. Tidak perlu setup mewah, yang penting cahaya bagus.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Cahaya = Segalanya</strong><span>Manfaatkan cahaya matahari dari jendela pagi hari (jam 7-10). Hindari lampu kuning langit-langit. Ini cara termudah agar foto terlihat mahal.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Edit di Canva: Preset "Warm"</strong><span>Upload foto → Efek → coba filter "Lightroom" atau "Natural". Kemudian manual: Kecerahan +15, Kehangatan +20, Saturasi -10, Bayangan +10.</span></div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- TAB 3: KONTEN VIDEO -->
+<div class="section" id="video">
+  <div class="section-label">CapCut Guide</div>
+  <h2 class="section-title">Bikin Konten Video di CapCut</h2>
+  <p class="section-intro">Video affiliate yang bagus tidak harus lama. 15-30 detik yang tepat sasaran jauh lebih efektif dari video 3 menit membosankan.</p>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-brown">🎬</div>
+      <div><div class="card-title">Konsep 1: Video Unboxing Aesthetic</div><div class="card-sub">15-30 detik | Paling viral</div></div>
+    </div>
+    <div class="script-block">
+      <div class="script-line">
+        <div class="ts">⏱ 0-3 DETIK — HOOK</div>
+        Rekam tangan membuka paket. Teks overlay: "Akhirnya nyampe juga 🤍" atau "POV: paket impianmu dateng"
+      </div>
+      <div class="script-line">
+        <div class="ts">⏱ 3-10 DETIK — UNBOXING</div>
+        Rekam proses buka paket pelan-pelan, tunjukkan produk dari berbagai sisi. Pakai slow motion di CapCut untuk kesan cinematic.
+      </div>
+      <div class="script-line">
+        <div class="ts">⏱ 10-25 DETIK — PRODUK CLOSEUP</div>
+        Fokus ke detail produk: tekstur, warna, kemasan. Rekam dengan gerakan panning pelan. Tambahkan teks keunggulan produk.
+      </div>
+      <div class="script-line">
+        <div class="ts">⏱ 25-30 DETIK — CTA</div>
+        Teks: "Link di bio ✨" atau "Kode diskon: [kodemu]". Fade out dengan musik.
+      </div>
+    </div>
+    <ul class="step-list" style="margin-top:16px">
+      <li class="step-item">
+        <div class="step-num">A</div>
+        <div class="step-content"><strong>Import ke CapCut</strong><span>Buka CapCut → New Project → import semua klip. Urutkan sesuai alur di atas.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">B</div>
+        <div class="step-content"><strong>Tambah Filter Estetik</strong><span>Tap klip → Filter → cari "Film" atau "Velvet" untuk kesan warm & cinematic. Atur intensity sekitar 40-60%, jangan terlalu kuat.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">C</div>
+        <div class="step-content"><strong>Musik & Sound</strong><span>Pilih musik dari library CapCut yang trending. Tap Audio → Sounds → Popular. Atau gunakan fitur "Auto Captions" untuk teks otomatis jika ada voiceover.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">D</div>
+        <div class="step-content"><strong>Tambah Teks & Transisi</strong><span>Tap Text → Add Text untuk overlay. Gunakan font minimalis. Untuk transisi antar klip: pilih "Cut" atau "Fade" saja — lebih estetik dari transisi yang berlebihan.</span></div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-green">✨</div>
+      <div><div class="card-title">Konsep 2: Before & After / Hasil Pakai</div><div class="card-sub">Konversi tertinggi untuk skincare & beauty</div></div>
+    </div>
+    <div class="script-block">
+      <div class="script-line">
+        <div class="ts">⏱ 0-5 DETIK — BEFORE</div>
+        Teks: "Sebelum pakai [nama produk]" + foto/video kondisi sebelumnya. Bisa hitam putih untuk efek dramatis.
+      </div>
+      <div class="script-line">
+        <div class="ts">⏱ 5-7 DETIK — TRANSISI</div>
+        Pakai transisi "Split" atau "Swipe" di CapCut. Atau cukup cut sederhana dengan sound effect "whoosh".
+      </div>
+      <div class="script-line">
+        <div class="ts">⏱ 7-20 DETIK — AFTER + PENJELASAN</div>
+        Teks: "Setelah 2 minggu pakai 🌟". Tampilkan hasil + jelaskan singkat manfaat yang kamu rasakan.
+      </div>
+      <div class="script-line">
+        <div class="ts">⏱ 20-25 DETIK — PRODUK & CTA</div>
+        Tampilkan produk + "Link di bio untuk coba!" atau "Udah 1000+ yang pake ini 🔗"
+      </div>
+    </div>
+    <div class="tip-box">
+      <strong>🎯 Tips CapCut untuk Before-After</strong>
+      Gunakan fitur "Compare" di CapCut: Tap "+" → split screen → taruh video before di kiri, after di kanan. Atau gunakan template siap pakai di CapCut dengan cari "before after" di Templates.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-blue">🎙️</div>
+      <div><div class="card-title">Konsep 3: GRWM / Tutorial Singkat</div><div class="card-sub">Dengan atau tanpa wajah kamu</div></div>
+    </div>
+    <ul class="step-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Rekam Hands-Only (Tanpa Muka)</strong><span>Tidak perlu tampil wajah! Cukup rekam tangan menggunakan produk. Letakkan HP di atas (pakai tripod mini) untuk angle top-view.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Narasi via Teks di CapCut</strong><span>Setiap step diberi teks overlay. Contoh: "Step 1: Bersihkan wajah dulu" → "Step 2: Apply ke seluruh wajah" → "Step 3: Tunggu 10 menit".</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Gunakan CapCut Template</strong><span>Buka CapCut → Template → cari "tutorial skincare" atau "product review" → sesuaikan dengan klip kamu. Ini cara tercepat dapat hasil yang bagus!</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Voiceover (Opsional)</strong><span>Tap Audio → Voiceover → rekam suaramu langsung di CapCut. Atau gunakan fitur Text-to-Speech jika tidak mau suara sendiri.</span></div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- TAB 4: VISUAL ESTETIK -->
+<div class="section" id="visual">
+  <div class="section-label">Panduan Visual</div>
+  <h2 class="section-title">Konsep Estetik Visual</h2>
+  <p class="section-intro">Konsistensi visual = branding. Pilih satu gaya dan pertahankan di semua konten. Ini yang bikin feed-mu terlihat profesional.</p>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-brown">🎨</div>
+      <div><div class="card-title">4 Tema Estetik Populer</div><div class="card-sub">Pilih satu, konsisten!</div></div>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <strong style="font-size:15px;display:block;margin-bottom:10px">1. 🤍 Soft Minimalist (Paling Populer untuk Skincare/Fashion)</strong>
+      <div class="palette-row">
+        <div class="swatch"><div class="swatch-color" style="background:#F5F0EB"></div><span>#F5F0EB</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#E8DDD0"></div><span>#E8DDD0</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#C4A882"></div><span>#C4A882</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#8B7355"></div><span>#8B7355</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#2C2018"></div><span>#2C2018</span></div>
+      </div>
+      <div class="tag canva">Canva font: Playfair Display</div>
+      <div class="tag canva">Canva font: Lato Light</div>
+      <div class="tag capcut">CapCut filter: Film / Natural</div>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <strong style="font-size:15px;display:block;margin-bottom:10px">2. 🌿 Fresh Green Natural (Cocok untuk Wellness/F&B/Herbal)</strong>
+      <div class="palette-row">
+        <div class="swatch"><div class="swatch-color" style="background:#F2F7F2"></div><span>#F2F7F2</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#C8DFC8"></div><span>#C8DFC8</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#7BA87B"></div><span>#7BA87B</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#3D6B3D"></div><span>#3D6B3D</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#1A2E1A"></div><span>#1A2E1A</span></div>
+      </div>
+      <div class="tag canva">Canva font: Cormorant Garamond</div>
+      <div class="tag capcut">CapCut filter: Forest / Velvet</div>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <strong style="font-size:15px;display:block;margin-bottom:10px">3. 🖤 Dark Luxury (Cocok untuk Fashion/Parfum/Premium)</strong>
+      <div class="palette-row">
+        <div class="swatch"><div class="swatch-color" style="background:#1A1A1A"></div><span>#1A1A1A</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#2C2C2C"></div><span>#2C2C2C</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#B8960C"></div><span>#B8960C</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#E8D5A3"></div><span>#E8D5A3</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#F5F5F5"></div><span>#F5F5F5</span></div>
+      </div>
+      <div class="tag canva">Canva font: Bodoni Moda</div>
+      <div class="tag capcut">CapCut filter: Dark / Noir</div>
+    </div>
+
+    <div>
+      <strong style="font-size:15px;display:block;margin-bottom:10px">4. 🌸 Pastel Fun (Cocok untuk Produk Anak/Makanan/Cute)</strong>
+      <div class="palette-row">
+        <div class="swatch"><div class="swatch-color" style="background:#FFE8EE"></div><span>#FFE8EE</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#FFD6E7"></div><span>#FFD6E7</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#C8E6FF"></div><span>#C8E6FF</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#B8F0D8"></div><span>#B8F0D8</span></div>
+        <div class="swatch"><div class="swatch-color" style="background:#A0A0C8"></div><span>#A0A0C8</span></div>
+      </div>
+      <div class="tag canva">Canva font: Nunito / Poppins</div>
+      <div class="tag capcut">CapCut filter: Pastel / Dreamy</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-blue">🔤</div>
+      <div><div class="card-title">Aturan Tipografi Simpel</div><div class="card-sub">Teks yang bersih = konten yang terpercaya</div></div>
+    </div>
+    <ul class="step-list">
+      <li class="step-item">
+        <div class="step-num">✓</div>
+        <div class="step-content"><strong>Maksimal 2 Font Berbeda</strong><span>1 font untuk judul (tebal/display) dan 1 font untuk isi teks (bersih/readable). Lebih dari 2 terlihat berantakan.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">✓</div>
+        <div class="step-content"><strong>Ukuran Teks: Tebal Kontras</strong><span>Judul besar (40-60px), subjudul sedang (20-24px), body kecil (14-16px). Jangan semua ukurannya sama.</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">✓</div>
+        <div class="step-content"><strong>Teks di Video CapCut</strong><span>Gunakan warna teks putih dengan shadow hitam tipis, atau teks hitam di background kotak putih semi-transparan. Mudah dibaca di mana saja.</span></div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="tip-box">
+    <strong>📌 Aturan Emas Visual</strong>
+    Gunakan MAKSIMAL 3 warna dalam satu konten. Background 1 warna + 1 warna aksen + hitam/putih untuk teks. Semakin simpel warnanya, semakin terlihat premium.
+  </div>
+</div>
+
+<!-- TAB 5: CAPTION & HOOK -->
+<div class="section" id="caption">
+  <div class="section-label">Copywriting</div>
+  <h2 class="section-title">Caption & Hook yang Mengkonversi</h2>
+  <p class="section-intro">Caption yang bagus bisa meningkatkan klik link affiliate kamu berlipat ganda. Ini template yang bisa langsung kamu pakai!</p>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-brown">🎣</div>
+      <div><div class="card-title">7 Template Hook Terbukti Efektif</div><div class="card-sub">Copy dan sesuaikan dengan produkmu</div></div>
+    </div>
+    <ul class="step-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Hook Pertanyaan</strong><span>"Udah coba 10 produk tapi kulit masih kusam? Ini yang mungkin kamu lewatin 👇"</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Hook Kejutan / Hasil</strong><span>"Kulit aku berubah dalam 14 hari dan aku nggak nyangka bakal secepat ini ✨"</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Hook Harga</strong><span>"POV: nemu skincare serutan tapi hasilnya kayak produk ratusan ribu 🤑"</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Hook Kontra-Intuitif</strong><span>"Stop beli moisturizer mahal dulu. Ini yang sebenarnya kamu butuhkan."</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-content"><strong>Hook List/Number</strong><span>"3 produk yang selalu aku restock tiap bulan (yang terakhir unexpected banget) 🧴"</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">6</div>
+        <div class="step-content"><strong>Hook FOMO</strong><span>"Ini udah sold out 2x, sekarang restock lagi — jangan sampai kelewatan lagi!"</span></div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">7</div>
+        <div class="step-content"><strong>Hook Story Personal</strong><span>"Jujur aku skeptis banget awalnya, tapi setelah 3 minggu aku harus akui..."</span></div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-green">📝</div>
+      <div><div class="card-title">Template Caption Lengkap</div><div class="card-sub">Struktur caption dari atas sampai bawah</div></div>
+    </div>
+    <div class="script-block">
+      <div class="script-line">
+        <div class="ts">BARIS 1-2 — HOOK (WAJIB MENARIK!)</div>
+        Skincare ini bikin aku nangis bahagia 😭✨<br>
+        Nggak nyangka hasilnya secepet ini...
+      </div>
+      <div class="script-line">
+        <div class="ts">BARIS 3-6 — CERITA / KONTEKS</div>
+        Udah 6 bulan aku struggle sama kulit kusam dan noda hitam.<br>
+        Udah coba banyak produk, habis jutaan, tapi nggak ada yang beneran works.<br>
+        Sampai temen aku rekomendasiin ini dan aku iseng coba...
+      </div>
+      <div class="script-line">
+        <div class="ts">BARIS 7-10 — MANFAAT PRODUK</div>
+        2 minggu pakai, noda hitam udah memudar.<br>
+        Kulit lebih cerah, tekstur lebih halus, dan — ini yang paling aku suka —<br>
+        nggak bikin kulit berminyak berlebihan sama sekali!<br>
+        Cocok banget buat kulit kombinasi kayak aku. 
+      </div>
+      <div class="script-line">
+        <div class="ts">BARIS AKHIR — CTA YANG JELAS</div>
+        Kalau kamu lagi cari solusi serupa, coba cek link di bio ya 🔗<br>
+        Ada promo sekarang juga jadi lumayan hemat!<br><br>
+        #skincare #skincaremurah #rekomendasiskincara #affiliate
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-blue">📌</div>
+      <div><div class="card-title">Hashtag Strategy</div><div class="card-sub">Campuran yang tepat untuk jangkauan lebih luas</div></div>
+    </div>
+    <div class="grid2">
+      <div class="mini-card">
+        <strong>🔥 Big Hashtag (1-3 tag)</strong>
+        #skincare #beauty #fashion<br><em style="font-size:11px;color:#888">Reach besar tapi kompetitif</em>
+      </div>
+      <div class="mini-card">
+        <strong>🎯 Medium Hashtag (3-5 tag)</strong>
+        #skincaremurah #rekomendasiproduk<br><em style="font-size:11px;color:#888">Sweet spot untuk pemula</em>
+      </div>
+      <div class="mini-card">
+        <strong>🔎 Niche Hashtag (3-5 tag)</strong>
+        #skincarekombinasi #kulitbermasalah<br><em style="font-size:11px;color:#888">Audience lebih tertarget</em>
+      </div>
+      <div class="mini-card">
+        <strong>📍 Local Hashtag (1-2 tag)</strong>
+        #skincarejakarta #skincareindo<br><em style="font-size:11px;color:#888">Untuk audience lokal</em>
+      </div>
+    </div>
+    <div class="tip-box">
+      <strong>📌 Rekomendasi</strong>
+      Gunakan total 8-12 hashtag. Jangan pakai 30 hashtag sekaligus — terlihat spam dan bisa menurunkan reach. Simpan kombinasi hashtag kamu di Notes HP agar bisa copy-paste cepat.
+    </div>
+  </div>
+</div>
+
+<!-- TAB 6: CHECKLIST -->
+<div class="section" id="checklist">
+  <div class="section-label">Action Plan</div>
+  <h2 class="section-title">Checklist Sebelum Upload</h2>
+  <p class="section-intro">Centang semua sebelum kamu posting. Klik kotak untuk menandai sudah selesai!</p>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-brown">📸</div>
+      <div><div class="card-title">Checklist Konten Foto</div></div>
+    </div>
+    <ul class="check-list">
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Foto tidak blur, pencahayaan cukup terang</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Background bersih / sesuai tema estetik yang dipilih</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Sudah di-edit di Canva (brightness, contrast, warmth)</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Ukuran sudah benar (1:1 atau 4:5 untuk feed, 9:16 untuk story)</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Teks overlay mudah dibaca (warna kontras dengan background)</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Maksimal 2 font berbeda digunakan</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Warna konsisten dengan tema yang sudah dipilih</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-green">🎬</div>
+      <div><div class="card-title">Checklist Konten Video</div></div>
+    </div>
+    <ul class="check-list">
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Durasi 15-60 detik (sweet spot untuk Reels & TikTok)</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Hook menarik di 3 detik pertama</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Video tidak goyang (gunakan tripod atau sandar ke sesuatu)</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Filter/color grade sudah diterapkan di CapCut</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Musik sesuai mood konten dan tidak terlalu keras</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Teks/subtitle mudah dibaca</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>CTA jelas di akhir video</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Export resolusi 1080p, format MP4</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-blue">✍️</div>
+      <div><div class="card-title">Checklist Caption & Posting</div></div>
+    </div>
+    <ul class="check-list">
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Baris pertama caption sudah menarik (hook)</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Ada cerita/konteks sebelum promosi produk</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Link affiliate sudah diletakkan di bio</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>CTA jelas di caption (komen/klik/simpan)</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Hashtag 8-12 tag, campuran big + niche</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Waktu posting tepat (jam 07-09 pagi atau 19-21 malam)</span></li>
+      <li class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><span>Sudah preview tampilan sebelum publish</span></li>
+    </ul>
+  </div>
+
+  <div class="card" style="background: linear-gradient(135deg, var(--dark), #4A3020); color: var(--cream); border: none;">
+    <div class="card-title" style="color:var(--tan);font-family:'Playfair Display',serif;margin-bottom:12px">🚀 Rencana Konten Minggu Pertama</div>
+    <ul class="step-list">
+      <li class="step-item" style="border-color:rgba(255,255,255,0.1)">
+        <div class="step-num" style="background:var(--accent)">H1</div>
+        <div class="step-content"><strong style="color:var(--cream)">Pilih 1 tema estetik</strong><span style="color:rgba(250,247,242,0.65)">Setup Brand Kit di Canva: simpan 3 warna & 2 font pilihanmu.</span></div>
+      </li>
+      <li class="step-item" style="border-color:rgba(255,255,255,0.1)">
+        <div class="step-num" style="background:var(--accent)">H2</div>
+        <div class="step-content"><strong style="color:var(--cream)">Buat 1 foto flat lay</strong><span style="color:rgba(250,247,242,0.65)">Foto produk, edit di Canva, posting ke feed IG dengan caption story.</span></div>
+      </li>
+      <li class="step-item" style="border-color:rgba(255,255,255,0.1)">
+        <div class="step-num" style="background:var(--accent)">H3</div>
+        <div class="step-content"><strong style="color:var(--cream)">Buat 1 video unboxing</strong><span style="color:rgba(250,247,242,0.65)">Rekam 3-5 klip pendek, edit di CapCut pakai template, posting ke Reels/TikTok.</span></div>
+      </li>
+      <li class="step-item" style="border-color:rgba(255,255,255,0.1)">
+        <div class="step-num" style="background:var(--accent)">H5</div>
+        <div class="step-content"><strong style="color:var(--cream)">Buat carousel edukasi</strong><span style="color:rgba(250,247,242,0.65)">5-7 slide problem→solusi di Canva. Ini biasanya dapat banyak save & share.</span></div>
+      </li>
+      <li class="step-item" style="border-color:rgba(255,255,255,0.1)">
+        <div class="step-num" style="background:var(--accent)">H7</div>
+        <div class="step-content"><strong style="color:var(--cream)">Evaluasi & ulangi</strong><span style="color:rgba(250,247,242,0.65)">Lihat konten mana yang dapat engagement paling tinggi. Buat lebih banyak konten serupa minggu depan.</span></div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  Panduan ini dibuat khusus untuk pemula affiliate 🌱<br>
+  Konsisten > Sempurna. Mulai dari yang kecil, tingkatkan perlahan.
+</footer>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  el.textContent = el.classList.contains('checked') ? '✓' : '';
+}
+</script>
+</body>
+</html>
